@@ -268,6 +268,9 @@ Symbols:
   - Name: GFL_CreateCellObject
     Segment: 0x0
     Address: 0x204B849
+  - Name: GFL_FreeCellObject
+    Segment: 0x0
+    Address: 0x204B9B9
   - Name: GFL_LoadCellObject
     Segment: 0x0
     Address: 0x204BB85
@@ -277,6 +280,9 @@ Symbols:
   - Name: GFL_UploadCellPaletteResourceParams
     Segment: 0x0
     Address: 0x204BBE5
+  - Name: GFL_FreeCellPaletteResource
+    Segment: 0x0
+    Address: 0x204BCFD
   - Name: finit
     Segment: 0x0
     Address: 0x2070CA9
@@ -658,9 +664,15 @@ Symbols:
   - Name: Btlv_StringParam_Setup
     Segment: 0x8
     Address: 0x21D0B2D
+  - Name: StatusScreen_End
+    Segment: 0x9
+    Address: 0x21B3199
   - Name: PokeSummary_LoadGraphics
     Segment: 0x9
     Address: 0x21B36E5
+  - Name: StatusScreenSys_FreeGraphic
+    Segment: 0x9
+    Address: 0x21B3C9D
   - Name: StatusScreenSys_CreateMoveInfo
     Segment: 0x9
     Address: 0x21B9331

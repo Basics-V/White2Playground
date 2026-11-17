@@ -30,11 +30,15 @@ u32 GFL_CreateCellObject(ArcTool* arcTool, u32 datID, b32, u32 level, HeapID hea
 u32 GFL_UploadCellPaletteResource(ArcTool* arcTool, u32 datID, u32 level, u32 vramDest, HeapID heapID);
 u32 GFL_UploadCellPaletteResourceParams(ArcTool* arcTool, u32 datID, u32 level, u32 vramDest, u16 pltOffset, u16 pltCount, HeapID heapID);
 void GFL_LoadCellObject(u32 index, void *cellObj);
+void GFL_FreeCellObject(u32 index);
+void GFL_FreeCellPaletteResource(u32 index);
+
+void StatusScreenSys_FreeGraphic(StatusScreenSys*);
 
 #ifdef EXPAND_MOVE_CATEGORY_ICON
-static u32 moveCellObject;
-static u32 moveCellPalette;
-static u8  moveCellPaletteOffset;
+static u32 moveCellObject = -1;
+static u32 moveCellPalette = -1;
+static u8  moveCellPaletteOffset = -1;
 
 u32 THUMB_BRANCH_LINK_PokeSummary_LoadGraphics_0x3b2(ArcTool* arcTool, u32 datID, b32 flag, u32 level, HeapID heapID) {
     moveCellObject = GFL_CreateCellObject(arcTool, GetPokemonTypeIconDatID(MOVE_TYPE), flag, level, heapID);
@@ -58,6 +62,18 @@ u8 THUMB_BRANCH_LINK_StatusScreenSys_CreateMoveInfo_0xac(u32 moveID) {
     if (PML_MoveGetParam(moveID, 14))
         return moveCellPaletteOffset;
     return GetMoveCategoryIconPalette(moveCategory);
+}
+
+void THUMB_BRANCH_LINK_StatusScreen_End_0x1e(StatusScreenSys* statScrnSys) {
+    if (moveCellObject != -1) {
+        GFL_FreeCellObject(moveCellObject);
+        moveCellObject = -1;
+    }
+    if (moveCellPalette != -1) {
+        GFL_FreeCellPaletteResource(moveCellPalette);
+        moveCellPalette = -1;
+    }
+    StatusScreenSys_FreeGraphic(statScrnSys);
 }
 
 // Debug function for testing w/o having to replace move params
