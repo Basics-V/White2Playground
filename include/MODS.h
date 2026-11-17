@@ -80,3 +80,7 @@
 #ifdef PARAFLINCH
     #define PARAFLINCH_PERCENT 75
 #endif
+
+#ifdef EXPAND_MOVE_CATEGORY_ICON
+    
+#endif
