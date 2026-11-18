@@ -27,21 +27,24 @@ Segments:
     Name: 167
     Type: OVERLAY
   - ID: 0x9
-    Name: 207
+    Name: 168
     Type: OVERLAY
   - ID: 0xA
-    Name: 280
+    Name: 207
     Type: OVERLAY
   - ID: 0xB
-    Name: 281
+    Name: 280
     Type: OVERLAY
   - ID: 0xC
-    Name: 295
+    Name: 281
     Type: OVERLAY
   - ID: 0xD
-    Name: 297
+    Name: 295
     Type: OVERLAY
   - ID: 0xE
+    Name: 297
+    Type: OVERLAY
+  - ID: 0xF
     Name: 331
     Type: OVERLAY
 
@@ -163,6 +166,9 @@ Symbols:
   - Name: PML_PkmGetParamCore
     Segment: 0x0
     Address: 0x201DEF5
+  - Name: happiness
+    Segment: 0x0
+    Address: 0x20203BF
   - Name: PokeParty_Recover
     Segment: 0x0
     Address: 0x2020EF5
@@ -172,6 +178,9 @@ Symbols:
   - Name: PML_MoveGetParamCore
     Segment: 0x0
     Address: 0x2021339
+  - Name: getMoveFlag
+    Segment: 0x0
+    Address: 0x202143D
   - Name: PML_MoveGetCategory
     Segment: 0x0
     Address: 0x202176D
@@ -265,13 +274,13 @@ Symbols:
   - Name: GFL_ArcSysReadHeapNewLZ
     Segment: 0x0
     Address: 0x204B511
-  - Name: GFL_CreateCellObject
+  - Name: GFL_UploadCellResource
     Segment: 0x0
     Address: 0x204B849
-  - Name: GFL_FreeCellObject
+  - Name: GFL_FreeCellResource
     Segment: 0x0
     Address: 0x204B9B9
-  - Name: GFL_LoadCellObject
+  - Name: GFL_LoadCellResource
     Segment: 0x0
     Address: 0x204BB85
   - Name: GFL_UploadCellPaletteResource
@@ -283,6 +292,24 @@ Symbols:
   - Name: GFL_FreeCellPaletteResource
     Segment: 0x0
     Address: 0x204BCFD
+  - Name: GFL_InitCellObject
+    Segment: 0x0
+    Address: 0x204C06D
+  - Name: GFL_FreeCellObject
+    Segment: 0x0
+    Address: 0x204C135
+  - Name: GFL_SetCellDrawStatus
+    Segment: 0x0
+    Address: 0x204C151
+  - Name: GFL_SetCellDrawPos
+    Segment: 0x0
+    Address: 0x204C16D
+  - Name: GFL_SetCellPaletteOffset
+    Segment: 0x0
+    Address: 0x204C3A5
+  - Name: GFL_SetCellResource
+    Segment: 0x0
+    Address: 0x204C411
   - Name: finit
     Segment: 0x0
     Address: 0x2070CA9
@@ -664,45 +691,72 @@ Symbols:
   - Name: Btlv_StringParam_Setup
     Segment: 0x8
     Address: 0x21D0B2D
-  - Name: StatusScreen_End
+  - Name: position
     Segment: 0x9
+    Address: 0x21F2FC1
+  - Name: StatusScreen_End
+    Segment: 0xA
     Address: 0x21B3199
   - Name: PokeSummary_LoadGraphics
-    Segment: 0x9
-    Address: 0x21B36E5
-  - Name: StatusScreenSys_FreeGraphic
-    Segment: 0x9
-    Address: 0x21B3C9D
-  - Name: StatusScreenSys_CreateMoveInfo
-    Segment: 0x9
-    Address: 0x21B9331
-  - Name: KeyboardEntry_Update
     Segment: 0xA
+    Address: 0x21B36E5
+  - Name: StatusScreen_FreeGraphic
+    Segment: 0xA
+    Address: 0x21B3C9D
+  - Name: StatusScreen_LoadCells
+    Segment: 0xA
+    Address: 0x21B3D35
+  - Name: StatusScreen_FreeCells
+    Segment: 0xA
+    Address: 0x21B3EF9
+  - Name: StatusScreen_LoadMoveCells
+    Segment: 0xA
+    Address: 0x21B88ED
+  - Name: StatusScreen_FreeMoveCells
+    Segment: 0xA
+    Address: 0x21B8A75
+  - Name: StatusScreen_ClearMovePage
+    Segment: 0xA
+    Address: 0x21B8C35
+  - Name: StatusScreen_DrawMoveInfoPre
+    Segment: 0xA
+    Address: 0x21B8CE5
+  - Name: StatusScreen_DrawMoveInfo
+    Segment: 0xA
+    Address: 0x21B8D91
+  - Name: StatusScreen_CreateMoveInfo
+    Segment: 0xA
+    Address: 0x21B9331
+  - Name: StatusScreen_ClearMovePage2
+    Segment: 0xA
+    Address: 0x21B9769
+  - Name: KeyboardEntry_Update
+    Segment: 0xB
     Address: 0x21DCE99
   - Name: ProfanityCheck_CheckString
-    Segment: 0xB
+    Segment: 0xC
     Address: 0x21F5A8D
   - Name: BlackoutDisplayProc_Init
-    Segment: 0xC
+    Segment: 0xD
     Address: 0x219D4A1
   - Name: BlackoutDisplayProc_Update
-    Segment: 0xC
+    Segment: 0xD
     Address: 0x219D4D9
   - Name: BlackoutDisplayProc_End
-    Segment: 0xC
+    Segment: 0xD
     Address: 0x219D63D
   - Name: BLACKOUT_DISPLAY_PROC_LIST
-    Segment: 0xC
+    Segment: 0xD
     Address: 0x219D7B4
   - Name: PokeNick_InitInner
-    Segment: 0xD
+    Segment: 0xE
     Address: 0x21F48BD
   - Name: PokeNick_FreeInner
-    Segment: 0xD
+    Segment: 0xE
     Address: 0x21F4A5D
   - Name: PokeNick_UpdateInner
-    Segment: 0xD
+    Segment: 0xE
     Address: 0x21F4AA5
   - Name: SaveOutside_ClearData
-    Segment: 0xE
+    Segment: 0xF
     Address: 0x21BEE21

@@ -17,3 +17,5 @@ tools/*.jar
 
 # Testing
 testing/
+
+map_test/
