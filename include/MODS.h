@@ -84,3 +84,19 @@
 #ifdef EXPAND_MOVE_CATEGORY_ICON
     
 #endif
+
+#ifdef CGEAR_SKIN_SCRIPT
+    #ifndef CUSTOM_SCRIPT
+        #define CUSTOM_SCRIPT
+    #endif
+    #ifndef CUSTOM_COMMANDS
+        #define CUSTOM_COMMANDS
+    #endif
+
+    #define CGEARSKIN_SCRDAT    1802
+    #define CGEARSKIN_SCRID_MIN 20900
+    #define CGEARSKIN_SCRID_MAX 20900
+    #define CGEARSKIN_TXTDAT    750
+
+    #define CGEARSKIN_SCR_main  20900
+#endif

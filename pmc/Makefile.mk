@@ -3,8 +3,6 @@
 esdb: $(pmc_dir)/$(rom_code).yml
 
 # Misc. vars
-venv     := $(build_dir)/venv
-reqs     := pyyaml
 ext_esdb := $(wildcard $(incl_dir)/*.yml) $(incl_dir)/PW2Code/ESDB.yml
 ext_idb  := $(wildcard $(incl_dir)/*.idb)
 idb_esdb := $(addprefix $(build_dir)/idb/, $(notdir $(ext_idb:.idb=.yml)))
@@ -27,11 +25,3 @@ $(build_dir)/idb/%.yml: $(incl_dir)/%.idb $(venv)
 	@ mkdir -p $(@D)
 	@ source "$(venv)/bin/activate"; \
 	  ($(python) $(IDBTool) $< --segs; $(python) $(IDBTool) $< -n) | $(python) $(IDBCurate) > $@
-
-## Creates the venv if necessary
-$(venv):
-	@ echo "[#] Creating Python virtual environment..."
-	@ $(python) -m venv $(venv)
-	@ echo "[^] Installing requirements..."
-	@ source "$(venv)/bin/activate"; \
-	  $(python) -m pip install $(reqs) > /dev/null

@@ -5,6 +5,7 @@ build/
 include/*.yml
 include/*.idb
 venv/
+__pycache__/
 export_romfs.sh
 bilbbo_*.sh
 mi460_*.sh

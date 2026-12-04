@@ -19,6 +19,7 @@ TEXT_EVENTS_ARC        := a/0/0/3
 TEXT_SYSTEM_ROOT     := $(data_dir)/text/system
 TEXT_EVENTS_ROOT     := $(data_dir)/text/events
 FIELD_SCRIPT_ROOT    := $(data_dir)/scripting/scripts
+CGEAR_SKIN_ROOT      := $(data_dir)/cgear-skins
 GENERAL_ROOT         := $(data_dir)
 
 # -------------------------------------------------------------------
@@ -28,14 +29,18 @@ GENERAL_ROOT         := $(data_dir)
 TEXT_SYSTEM_FILES := $(patsubst $(TEXT_SYSTEM_ROOT)/%.txt, $(build_fs)/$(TEXT_SYSTEM_ARC)/%, $(wildcard $(TEXT_SYSTEM_ROOT)/*))
 TEXT_EVENTS_FILES := $(patsubst $(TEXT_EVENTS_ROOT)/%.txt, $(build_fs)/$(TEXT_EVENTS_ARC)/%, $(wildcard $(TEXT_EVENTS_ROOT)/*))
 SCRIPT_FILES      := $(patsubst $(FIELD_SCRIPT_ROOT)/%.pks, $(W2Playground)/%.ev, $(wildcard $(FIELD_SCRIPT_ROOT)/*))
+CGEAR_SKIN_FILES  := $(patsubst $(CGEAR_SKIN_ROOT)/%.png, $(W2Playground)/CGearSkins/%.cgb, $(wildcard $(CGEAR_SKIN_ROOT)/*)) $(patsubst $(CGEAR_SKIN_ROOT)/%.cgb, $(W2Playground)/CGearSkins/%.cgb, $(wildcard $(CGEAR_SKIN_ROOT)/*))
 ROOT_FILES        := $(wildcard $(GENERAL_ROOT)/*.bin)
 
 # PKS Base and Extension(s)
-SCRIPT_LIB   := ctrmap/resources/scripting/cm_ide/sdk/EV_GEN_V/SDK5-B2W2-Generated.lib
-PKS_INCLUDE  := $(build_dir)/.temp.lib
+SCRIPT_LIB  := ctrmap/resources/scripting/cm_ide/sdk/EV_GEN_V/SDK5-B2W2-Generated.lib
+EXT_LIB     := $(data_dir)/scripting/lib
+EXT_SRC     := $(EXT_LIB)/src
+EXT_HEAD    := $(shell find $(EXT_SRC) -name "*.h")
+PKS_INCLUDE := $(EXT_SRC) $(build_dir)/.temp.lib
 
 # Final
-data: $(build_fs)/a $(W2Playground) $(build_fs)/$(TEXT_SYSTEM_ARC) $(build_fs)/$(TEXT_EVENTS_ARC) $(SCRIPT_FILES)
+data: $(build_fs)/a $(W2Playground) $(build_fs)/$(TEXT_SYSTEM_ARC) $(build_fs)/$(TEXT_EVENTS_ARC) $(SCRIPT_FILES) $(CGEAR_SKIN_FILES)
 
 # -------------------------------------------------------------------
 # Rules
@@ -82,3 +87,15 @@ $(W2Playground)/%.ev: $(FIELD_SCRIPT_ROOT)/%.pks
 	@ logfile="$(build_dir)/$(basename $(notdir $<))"; \
 	  java -cp $(CTRMap) ctrmap.pokescript.LangCompiler -t ntrv -i $< -o $@ -I $(PKS_INCLUDE) -l $$logfile.log > $$logfile.out
 	@ rm -f $(build_dir)/.temp.lib
+
+# CGear Skins
+## Builds the files in the folder.
+$(W2Playground)/CGearSkins/%.cgb: $(CGEAR_SKIN_ROOT)/%.png $(venv)
+	@ echo "[+] Converting $<..."
+	@ mkdir -p $(dir $@)
+	@ source "$(venv)/bin/activate"; \
+	  $(python) $(CGearTool) $< $@
+$(W2Playground)/CGearSkins/%.cgb: $(CGEAR_SKIN_ROOT)/%.cgb $(venv)
+	@ echo "[+] Copying $<..."
+	@ mkdir -p $(dir $@)
+	@ cp $< $@

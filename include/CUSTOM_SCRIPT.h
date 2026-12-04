@@ -34,6 +34,18 @@ CustomScriptEntry customScriptTable[] = {
         .name = "White2Playground/BLOCK_HM.ev",
     },
     #endif
+    #ifdef CGEAR_SKIN_SCRIPT
+    {
+        .global = {
+            .startID   = CGEARSKIN_SCRID_MIN,
+            .endID     = CGEARSKIN_SCRID_MAX,
+            .scrDatID  = CGEARSKIN_SCRDAT,
+            .textArcID = 2,
+            .textDatID = CGEARSKIN_TXTDAT,
+        },
+        .name = "White2Playground/CGEARSKIN.ev",
+    },
+    #endif
     { .name = NULL, }, // Sentinel - don't remove!
 };
 #endif

@@ -41,6 +41,7 @@ CTRMapV         := tools/CTRMapV.jar
 ESDBTrim        := tools/ESDBTrimmer.py
 IDBTool         := tools/pyidbutil/idbtool.py
 IDBCurate       := tools/IDBCurator.py
+CGearTool       := tools/cgear_skin.py
 
 # Flags
 as_flags        := -mthumb -march=armv5t -r -W -x assembler-with-cpp
@@ -48,6 +49,10 @@ c_flags         := -mthumb -march=armv5t -r -w
 mods            ?= # Example usage: make mods="PHENOM_RAND_MAN SKIP_INTRO_MOVIE"
 def_flags       := $(mods)
 include_flags   := -I$(incl_dir) -I$(incl_dir)/swan -I$(incl_dir)/PW2Code
+
+# Python
+venv := $(build_dir)/venv
+reqs := pyyaml Pillow
 
 # Debug mode
 debug ?= none
@@ -112,6 +117,14 @@ $(build_dir)/code/%_cpp.o: %.cpp $(headers)
 	@ mkdir -p $(@D)
 	@ $(gcc) $(c_flags) -c $< -o $@
 
+# Misc. tools
+$(venv):
+	@ echo "[#] Creating Python virtual environment..."
+	@ $(python) -m venv $(venv)
+	@ echo "[^] Installing requirements..."
+	@ source "$(venv)/bin/activate"; \
+	  $(python) -m pip install $(reqs) > /dev/null
+
 # Include the Makefile for our ESDB's rules
 include $(pmc_dir)/Makefile.mk
 
@@ -120,6 +133,6 @@ include $(data_dir)/Makefile.mk
 
 # Clean the working directory
 clean:
-	rm -rf $(build_dir)
+	rm -rf $(build_dir)/*.* $(build_dir)/code $(romfs)
 
 .PHONY: all code esdb clean
